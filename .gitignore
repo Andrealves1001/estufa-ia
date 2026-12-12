@@ -1,0 +1,11 @@
+# Dados locais da estufa (banco, fotos, logs)
+dados/
+
+# Credenciais do Wi-Fi do ESP32: NUNCA suba para o GitHub
+firmware/esp32/include/secrets.h
+
+# PlatformIO e Python
+.pio/
+__pycache__/
+*.pyc
+.env

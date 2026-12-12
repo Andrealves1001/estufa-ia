@@ -1,0 +1,7 @@
+# Abra com: crontab -e   (troque /home/pi/estufa-ia pelo caminho do seu clone)
+
+# Leituras a cada 5 minutos, para o histórico
+*/5 * * * * cd /home/pi/estufa-ia && python3 tools/ler_sensores.py >> dados/logs/leituras.log 2>&1
+
+# Ciclo do maestro de hora em hora (minuto 7, para não coincidir com a leitura)
+7 * * * * /home/pi/estufa-ia/scripts/ciclo.sh

@@ -1,0 +1,20 @@
+{
+  "modo": "simulacao",
+  "fonte_sensores": "simulado",
+  "esp32_url": "http://192.168.0.50",
+  "modelo_maestro": "haiku",
+  "visao_intervalo_horas": 4,
+  "solo_calibracao": {
+    "seco": 3000,
+    "encharcado": 1200
+  },
+  "travas": {
+    "rega_max_segundos": 10,
+    "regas_max_dia": 3,
+    "intervalo_min_regas_horas": 2,
+    "solo_pct_max_para_regar": 70,
+    "temp_max_ventilador": 30,
+    "luz_inicio": "06:00",
+    "luz_fim": "22:00"
+  }
+}
