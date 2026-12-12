@@ -23,6 +23,34 @@ ESP32 (AHT10 + solo + relés)  <-- rede local -->  Raspberry Pi 4 (webcam + Clau
 - **Travas** ficam no código (`tools/acionar.py` e no firmware do ESP32), fora do alcance da IA.
 - Toda decisão, inclusive "nada", fica gravada com o motivo em `dados/estufa.db`.
 
+## Preparar o Raspberry Pi (do zero)
+
+Sistema recomendado: **Raspberry Pi OS Lite (64-bit)**, sem interface gráfica, para sobrar memória para o Claude Code. Se preferir Ubuntu, use o Ubuntu Server 24.04 LTS (64-bit), nunca a versão Desktop.
+
+1. No notebook, instale o **Raspberry Pi Imager** (raspberrypi.com/software).
+2. Escolha **Raspberry Pi 4 → Raspberry Pi OS (other) → Raspberry Pi OS Lite (64-bit)** e o cartão SD.
+3. Na **Personalização**, preencha:
+   - **Hostname:** `estufa`
+   - **Localização:** fuso `America/Sao_Paulo`, teclado `br`
+   - **Usuário:** por exemplo `pi`, com uma senha forte
+   - **Wi-Fi:** nome da rede, senha e país `BR`
+   - **Acesso remoto:** ative o **SSH** (com senha)
+   - **Raspberry Pi Connect:** opcional, pode deixar desligado
+4. Grave e espere a verificação terminar. Coloque o cartão no Pi, ligue e aguarde uns 2 minutos.
+5. Do notebook, entre por SSH (se `estufa.local` não responder, use o IP que aparece no roteador):
+
+   ```bash
+   ssh pi@estufa.local
+   ```
+
+6. Atualize e instale o básico:
+
+   ```bash
+   sudo apt update && sudo apt full-upgrade -y
+   sudo apt install -y git fswebcam sqlite3
+   free -h   # confira a RAM: 4 GB ou mais é o ideal
+   ```
+
 ## Começar em modo simulado (sem hardware)
 
 O `config.json` vem com `"modo": "simulacao"` e `"fonte_sensores": "simulado"`: os sensores são simulados e nenhum relé é acionado. Dá para testar o ciclo inteiro hoje.
