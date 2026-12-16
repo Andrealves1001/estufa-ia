@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+captures/
+models/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.mp4
+*.onnx
+*.caffemodel
+app_backup.py
+app_v*_backup.py
+app_v[0-9]*.py
