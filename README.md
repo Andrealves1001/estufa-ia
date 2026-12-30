@@ -4,6 +4,8 @@ Uma estufa em que o Claude cuida de um tomateiro: um **maestro** coordena quatro
 
 Inspirado no experimento de Martin DeVido, em que o Claude manteve um tomateiro vivo por conta própria até dar frutos.
 
+Faz parte do hub **NETGROWER**: https://www.netgrower.com.br
+
 ## Como funciona
 
 ```
